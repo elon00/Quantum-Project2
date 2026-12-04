@@ -1,0 +1,8 @@
+import LeanVerify.Refinement
+namespace LeanVerify
+#print axioms quantum_project2_reentrancy_blocked
+#print axioms quantum_project2_underpaid_rejected
+#print axioms quantum_project2_zero_owner_rejected
+#print axioms quantum_project2_mint_preserves_cap
+#print axioms quantum_project2_mint_conserves_supply_diff
+end LeanVerify
