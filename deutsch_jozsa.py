@@ -309,9 +309,9 @@ class DeutschJozsaAlgorithm:
         except Exception as e:
             execution_time = time.time() - start_time
             logger.error(
-                f"Circuit execution failed after {execution_time:.3f}s: {str(e)}"
+                f"Circuit execution failed after {execution_time:.3f}s: {e!s}"
             )
-            raise RuntimeError(f"Failed to execute circuit: {str(e)}")
+            raise RuntimeError(f"Failed to execute circuit: {e!s}")
 
     def interpret_result(self, counts: Dict[str, int], function_type: str) -> bool:
         """
@@ -368,7 +368,7 @@ class DeutschJozsaAlgorithm:
 
             plt.show()
         except Exception as e:
-            logger.error(f"Visualization failed: {str(e)}")
+            logger.error(f"Visualization failed: {e!s}")
 
     def run_algorithm(self, visualize: bool = True) -> Tuple[bool, bool]:
         """
@@ -503,7 +503,7 @@ class DeutschJozsaAlgorithm:
             memory_usage = max(0.0, final_memory - initial_memory)
 
             logger.error(
-                f"Enhanced algorithm failed after {execution_time:.3f}s: {str(e)}"
+                f"Enhanced algorithm failed after {execution_time:.3f}s: {e!s}"
             )
 
             # Create failure summary and add to history
@@ -609,7 +609,7 @@ def main():
             sys.exit(1)
 
     except Exception as e:
-        logger.error(f"Fatal error: {str(e)}", exc_info=True)
+        logger.error(f"Fatal error: {e!s}", exc_info=True)
         sys.exit(1)
 
 
